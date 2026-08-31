@@ -1,0 +1,4 @@
+interface:
+  display_name: "证据驱动产品拆解"
+  short_description: "先识别产品类型与证据完整度，再按四层架构输出 HTML 拆解报告"
+  default_prompt: "使用 $evidence-product-decomposer，基于我提供的产品证据完成用户层、技术层、模型层和数据层拆解，并输出 HTML。"
