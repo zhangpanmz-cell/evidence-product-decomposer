@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{REPORT_TITLE}}</title>
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';mermaid.initialize({startOnLoad:true,securityLevel:'loose',theme:'base',flowchart:{htmlLabels:true,curve:'basis'}});</script>
+<style>
+:root{--bg:#f4f3ef;--paper:#fff;--ink:#20211f;--muted:#676c67;--line:#d9d7d0;--dark:#191c19;--accent:#df176d;--fact:#14784a;--infer:#a87300;--design:#7352c4;--unknown:#77717f;--risk:#b93838;--shadow:0 8px 24px rgba(24,27,24,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.64 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}header{padding:54px max(20px,calc((100vw - 1360px)/2));background:radial-gradient(circle at 83% 0,rgba(223,23,109,.24),transparent 32%),var(--dark);color:#fff;border-bottom:5px solid var(--accent)}h1{margin:0 0 15px;font-size:clamp(36px,5.4vw,66px);line-height:1;letter-spacing:-.045em}header p{max-width:1000px;color:#d8dcd8;font-size:17px}.chips,.controls{display:flex;gap:7px;flex-wrap:wrap}.chip,.tag{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid;border-radius:999px;font-size:12px}.chip{border-color:#4d534e;color:#dce0dc}.fact{color:var(--fact);border-color:#9bd1b8}.infer{color:var(--infer);border-color:#ddc57c}.design{color:var(--design);border-color:#c4b5e9}.unknown{color:var(--unknown);border-color:#c9c5ce}.risk{color:var(--risk);border-color:#dfaaaa}nav{position:sticky;top:0;z-index:20;display:flex;gap:4px;padding:8px max(10px,calc((100vw - 1360px)/2));overflow:auto;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}nav a{white-space:nowrap;text-decoration:none;color:#555b56;padding:6px 8px;border-radius:6px}main{max-width:1360px;margin:auto;padding:28px 20px 90px}section{margin-bottom:52px;scroll-margin-top:72px}h2{margin:0 0 14px;padding-bottom:9px;border-bottom:2px solid var(--dark);font-size:28px;line-height:1.2}h3{margin:23px 0 9px}.lead{max-width:1060px;color:var(--muted)}.notice{margin:13px 0;padding:13px 15px;background:#fff;border-left:5px solid var(--accent);box-shadow:var(--shadow)}.controls{margin-bottom:18px}.controls button{padding:7px 10px;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}.controls button.active{background:var(--dark);color:#fff}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;box-shadow:var(--shadow)}.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:940px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{position:sticky;top:0;background:#242824;color:#fff;z-index:2}.mermaid-wrap{padding:15px;background:#fff;border:1px solid var(--line);border-radius:13px;overflow:auto;box-shadow:var(--shadow)}.mermaid{min-width:900px;text-align:center}body[data-filter="fact"] [data-status]:not([data-status="fact"]),body[data-filter="infer"] [data-status]:not([data-status="infer"]),body[data-filter="design"] [data-status]:not([data-status="design"]),body[data-filter="unknown"] [data-status]:not([data-status="unknown"]){opacity:.15}.foot{padding-top:17px;border-top:1px solid var(--line);color:var(--muted)}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){header{padding:38px 17px}.cards{grid-template-columns:1fr}main{padding:22px 13px 70px}.mermaid{min-width:780px}h2{font-size:24px}}@media print{nav,.controls{display:none}body{background:#fff}.card,.table-wrap,.mermaid-wrap,.notice{box-shadow:none}th{position:static}body[data-filter] [data-status]{opacity:1!important}}
+</style>
+</head>
+<body data-filter="">
+<header>
+  <h1>{{REPORT_TITLE}}</h1>
+  <p>{{REPORT_SUBTITLE}}</p>
+  <div class="chips"><span class="chip">产品类型：{{PRODUCT_ARCHETYPE}}</span><span class="chip">版本/时间：{{VERSION_BOUNDARY}}</span><span class="chip">证据完整度：{{EVIDENCE_SCORE}}/18</span></div>
+</header>
+<nav><a href="#scope">范围</a><a href="#evidence">证据</a><a href="#summary">摘要</a><a href="#user">用户层</a><a href="#tech">技术层</a><a href="#model">模型层</a><a href="#data">数据层</a><a href="#flow">跨层流程</a><a href="#asis">As-Is</a><a href="#tobe">To-Be</a><a href="#risks">风险</a><a href="#trace">追溯</a><a href="#unknowns">未知</a></nav>
+<main>
+<div class="controls"><button class="active" data-filter="all">全部</button><button data-filter="fact">只看事实</button><button data-filter="infer">只看推断</button><button data-filter="design">只看建议</button><button data-filter="unknown">只看未知</button></div>
+
+<section id="scope"><h2>1. 查看范围与产品类型</h2>{{SCOPE_AND_ARCHETYPE}}</section>
+<section id="evidence"><h2>2. 证据清单与完整性</h2>{{EVIDENCE_INVENTORY}}</section>
+<section id="summary"><h2>3. 执行摘要</h2>{{EXECUTIVE_SUMMARY}}</section>
+<section id="user"><h2>4. 用户层</h2>{{USER_LAYER}}</section>
+<section id="tech"><h2>5. 技术层</h2>{{TECH_LAYER}}</section>
+<section id="model"><h2>6. 模型层</h2>{{MODEL_LAYER}}</section>
+<section id="data"><h2>7. 数据层</h2>{{DATA_LAYER}}</section>
+<section id="flow"><h2>8. 四层端到端流程与状态</h2>{{CROSS_LAYER_FLOW}}</section>
+<section id="asis"><h2>9. 当前架构 As-Is</h2>{{AS_IS}}</section>
+<section id="tobe"><h2>10. 建议架构 To-Be</h2><div class="notice"><b>说明：</b>本节全部属于【建议设计】，不是对当前产品实现的事实陈述。</div>{{TO_BE}}</section>
+<section id="risks"><h2>11. 风险、矛盾与恢复路径</h2>{{RISKS_AND_RECOVERY}}</section>
+<section id="trace"><h2>12. 架构组件—证据追溯</h2>{{TRACEABILITY}}</section>
+<section id="unknowns"><h2>13. 尚未确认与下一步取证</h2>{{UNKNOWNS_AND_NEXT_EVIDENCE}}</section>
+
+<p class="foot">{{REPORT_FOOTER}}</p>
+</main>
+<script>
+const buttons=[...document.querySelectorAll('.controls button[data-filter]')];buttons.forEach(btn=>btn.addEventListener('click',()=>{buttons.forEach(b=>b.classList.toggle('active',b===btn));document.body.dataset.filter=btn.dataset.filter==='all'?'':btn.dataset.filter;}));
+</script>
+</body>
+</html>
